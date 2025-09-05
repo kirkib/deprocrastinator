@@ -1,0 +1,960 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Progress over Perfection&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"&gt;&lt;/script&gt; &lt;!-- Font Awesome for icons --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Inter', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #f7fafc;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tab-active {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-bottom: 2px solid #4f46e5;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #4f46e5;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tab {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 0.5rem 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.2s ease-in-out;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.content-section {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.content-section.active {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.celebrate {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: celebrate-animation 0.5s ease-in-out;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes celebrate-animation {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>0% { transform: scale(1); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>50% { transform: scale(1.2) rotate(5deg); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>100% { transform: scale(1); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.modal-backdrop {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>left: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: rgba(0,0,0,0.5);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>z-index: 40;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.modal {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>top: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>left: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translate(-50%, -50%);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>z-index: 50;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.rotate-180 {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: rotate(180deg);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="bg-gray-50 text-gray-800"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="container mx-auto p-4 md:p-8 max-w-7xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Header --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;header class="text-center mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="text-4xl font-bold text-indigo-600"&gt;Progress over Perfection&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-gray-500 mt-2"&gt;A playful, encouraging space to get things done.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Navigation --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;nav class="bg-white rounded-lg shadow-sm mb-8 sticky top-2 z-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center justify-center md:justify-start space-x-2 md:space-x-8 p-4 overflow-x-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="tab tab-active" onclick="showTab('home')"&gt;Home&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="tab" onclick="showTab('tasks')"&gt;Tasks&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="tab" onclick="showTab('ideas')"&gt;Ideas&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="tab" onclick="showTab('braindump')"&gt;Brain dump&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="tab" onclick="showTab('wins')"&gt;Wins&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="tab" onclick="showTab('settings')"&gt;Settings&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/nav&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Main Content --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;main&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Home (Dashboard) Section --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;section id="home" class="content-section active"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Greeting --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="md:col-span-2 lg:col-span-3 bg-white p-6 rounded-lg shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h2 id="greeting" class="text-2xl font-semibold"&gt;Good Afternoon, Kirsty!&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-gray-500"&gt;"The secret of getting ahead is getting started." - Mark Twain&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Current Sprint --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-white p-6 rounded-lg shadow-sm lg:col-span-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-xl font-bold mb-2"&gt;Current Focus&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm text-gray-400 mb-4"&gt;Action before motivation&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-indigo-50 p-6 rounded-lg text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p id="current-sprint-task-title" class="font-semibold text-lg"&gt;Write Q3 Report Draft&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div id="sprint-timer" class="text-6xl font-bold my-4 text-indigo-600"&gt;25:00&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex justify-center space-x-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button onclick="startSprintTimer()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition"&gt;Start Focus&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button onclick="pauseSprintTimer()" class="bg-gray-200 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-300 transition"&gt;Pause&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button onclick="completeSprint()" class="bg-green-500 text-white px-6 py-2 rounded-lg hover:bg-green-600 transition"&gt;Complete&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- 5-Minute Boost --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-white p-6 rounded-lg shadow-sm flex flex-col justify-center items-center text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;h3 class="text-xl font-bold mb-4"&gt;Quick Start&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;button onclick="startBoostTimer()" class="w-full bg-amber-500 text-white text-lg font-semibold py-4 px-6 rounded-lg hover:bg-amber-600 transition shadow-md hover:shadow-lg transform hover:-translate-y-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>5-Minute Boost!</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;div id="boost-timer-display" class="text-3xl font-bold my-2 text-amber-600 hidden"&gt;5:00&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;p id="boost-message" class="text-sm text-gray-500 mt-3"&gt;Just start. You can do anything for 5 minutes!&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Next Small Steps --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-white p-6 rounded-lg shadow-sm md:col-span-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-xl font-bold mb-4"&gt;Next Small Steps&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;ul id="next-steps-list" class="space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;li class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input type="checkbox" onchange="celebrate(this)" class="h-5 w-5 rounded text-indigo-600 focus:ring-indigo-500 border-gray-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="flex-grow"&gt;Open email client&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gray-400"&gt;&lt;path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"&gt;&lt;/path&gt;&lt;path d="M12 6v6l4 2"&gt;&lt;/path&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;li class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input type="checkbox" onchange="celebrate(this)" class="h-5 w-5 rounded text-indigo-600 focus:ring-indigo-500 border-gray-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="flex-grow"&gt;Research competitors for [Idea X]&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-green-500"&gt;&lt;path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"&gt;&lt;/path&gt;&lt;path d="M14.5 9.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"&gt;&lt;/path&gt;&lt;path d="M12 12.5c-3.5 0-6.5 1.5-6.5 3"&gt;&lt;/path&gt;&lt;path d="M18 14.5c1-1 1.5-2.5 1.5-4"&gt;&lt;/path&gt;&lt;path d="M20.5 14.5c1.5-1.5 2-3.5 2-5"&gt;&lt;/path&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Today's Wins --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-white p-6 rounded-lg shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-xl font-bold mb-4"&gt;Today's Wins&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-lg"&gt;You've completed &lt;span id="tasks-today" class="font-bold text-indigo-600"&gt;0&lt;/span&gt; tasks today!&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm text-gray-500"&gt;&lt;span id="tasks-week" class="font-bold"&gt;12&lt;/span&gt; tasks this week!&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="bg-gray-100 p-4 rounded-lg mt-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="flex justify-around items-end h-24"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="bg-indigo-300 w-4 rounded-t-sm" style="height: 60%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="bg-indigo-300 w-4 rounded-t-sm" style="height: 40%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="bg-indigo-300 w-4 rounded-t-sm" style="height: 80%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="bg-indigo-300 w-4 rounded-t-sm" style="height: 50%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div id="today-bar" class="bg-indigo-500 w-4 rounded-t-sm" style="height: 0%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="flex justify-around text-xs mt-1 text-gray-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span&gt;M&lt;/span&gt;&lt;span&gt;T&lt;/span&gt;&lt;span&gt;W&lt;/span&gt;&lt;span&gt;T&lt;/span&gt;&lt;span&gt;F&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Tasks Section --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;section id="tasks" class="content-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Task Tabs --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex border-b mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button class="task-tab tab-active p-4" onclick="showTaskTab('small-tasks')"&gt;Small Tasks&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button class="task-tab p-4" onclick="showTaskTab('large-tasks')"&gt;Larger Tasks&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Small Tasks --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="small-tasks" class="task-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-white p-6 rounded-lg shadow-sm mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label for="small-task-input" class="block text-sm font-medium text-gray-700"&gt;The smallest possible step is to...&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="mt-1 flex rounded-md shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="text" id="small-task-input" class="flex-1 block w-full rounded-none rounded-l-md border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" placeholder="e.g., Open email client"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="addSmallTask()" class="inline-flex items-center px-4 py-2 border border-l-0 border-gray-300 rounded-r-md bg-gray-50 text-sm font-medium text-gray-700 hover:bg-gray-100"&gt;Add Small Step&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;p class="text-xs text-gray-400 mt-2"&gt;Example: For "Email team about project update", the first step might be "Find Sarah's email address".&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;div class="mt-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;label for="link-large-task-select" class="block text-sm font-medium text-gray-700"&gt;Link to Larger Task (Optional)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;select id="link-large-task-select" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                 </span>&lt;option value=""&gt;None&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                 </span>&lt;option value="Complete Q3 Report"&gt;Complete Q3 Report&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                 </span>&lt;!-- Dynamically add other large tasks here --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;ul id="small-task-list" class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;li class="bg-white p-4 rounded-lg shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-center justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="flex items-center space-x-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                   </span>&lt;input type="checkbox" onchange="celebrate(this)" class="h-5 w-5 rounded text-indigo-600 focus:ring-indigo-500 border-gray-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                   </span>&lt;span&gt;Find Sarah's email address&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="flex items-center space-x-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                     </span>&lt;button class="text-gray-400 hover:text-indigo-600"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;polygon points="16 3 21 8 8 21 3 21 3 16 16 3"&gt;&lt;/polygon&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                     </span>&lt;button class="text-gray-400 hover:text-red-600" onclick="requestDelete(this.closest('li'))"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;polyline points="3 6 5 6 21 6"&gt;&lt;/polyline&gt;&lt;path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"&gt;&lt;/path&gt;&lt;line x1="10" y1="11" x2="10" y2="17"&gt;&lt;/line&gt;&lt;line x1="14" y1="11" x2="14" y2="17"&gt;&lt;/line&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-xs text-indigo-600 mt-1 pl-9"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block mr-1"&gt;&lt;path d="m10 7 5 5-5 5"&gt;&lt;/path&gt;&lt;path d="M10 7H5c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2h5"&gt;&lt;/path&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>Part of: Complete Q3 Report</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Larger Tasks --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="large-tasks" class="task-content" style="display: none;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="openModal('large-task-modal')" class="w-full bg-indigo-600 text-white py-3 rounded-lg shadow hover:bg-indigo-700 mb-6"&gt;Add New Large Task&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="large-task-list" class="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Example Large Task Card --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-white rounded-lg shadow-sm p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex justify-between items-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;h4 class="text-xl font-bold"&gt;Complete Q3 Report&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;p class="text-sm text-gray-500 mt-1"&gt;Why: To provide critical business insights for the next quarter.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="flex items-center space-x-4 flex-shrink-0 ml-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;button onclick="setAsSprint('Complete Q3 Report')" class="text-indigo-600 text-sm font-semibold"&gt;Set as Current Sprint&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;button onclick="requestDelete(this.closest('.bg-white.rounded-lg.shadow-sm.p-6'), 'Complete Q3 Report')" class="text-gray-400 hover:text-red-600"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;polyline points="3 6 5 6 21 6"&gt;&lt;/polyline&gt;&lt;path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"&gt;&lt;/path&gt;&lt;line x1="10" y1="11" x2="10" y2="17"&gt;&lt;/line&gt;&lt;line x1="14" y1="11" x2="14" y2="17"&gt;&lt;/line&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="mt-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="flex justify-between text-sm mb-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span&gt;Progress&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span&gt;50%&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="w-full bg-gray-200 rounded-full h-2.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="bg-indigo-600 h-2.5 rounded-full" style="width: 50%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;!-- Collapsible Sections --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="mt-6 space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;!-- Section 1: Breakdown --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center text-left font-semibold text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;span&gt;1. Smallest Possible Steps&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;svg class="w-5 h-5 transform transition-transform" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"&gt;&lt;path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="accordion-content hidden mt-2 pl-4 border-l-2 border-indigo-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                       </span>&lt;ul class="space-y-2 text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                           </span>&lt;li class="flex items-center"&gt;&lt;input type="checkbox" checked class="h-4 w-4 rounded mr-2 text-indigo-600"&gt; Gather all data sources.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                           </span>&lt;li class="flex items-center"&gt;&lt;input type="checkbox" checked class="h-4 w-4 rounded mr-2 text-indigo-600"&gt; Create data visualizations.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                           </span>&lt;li class="flex items-center"&gt;&lt;input type="checkbox" class="h-4 w-4 rounded mr-2 text-indigo-600"&gt; Draft the introduction.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                           </span>&lt;li class="flex items-center"&gt;&lt;input type="checkbox" class="h-4 w-4 rounded mr-2 text-indigo-600"&gt; Write the main body.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                       </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;!-- Section 2: Sharing --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center text-left font-semibold text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;span&gt;2. Sharing Plan&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;svg class="w-5 h-5 transform transition-transform" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"&gt;&lt;path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="accordion-content hidden mt-2 pl-4 border-l-2 border-sky-200 text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                       </span>&lt;p&gt;Share the draft with Sarah for initial feedback, then present the final version at the team meeting.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;!-- Section 3: Barriers --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center text-left font-semibold text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;span&gt;3. Barriers &amp; Pre-mortems&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;svg class="w-5 h-5 transform transition-transform" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"&gt;&lt;path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="accordion-content hidden mt-2 pl-4 border-l-2 border-red-200 text-sm space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;p class="font-semibold"&gt;Fear: What if the data is incorrect?&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;p class="pl-2"&gt;&lt;em&gt;Likely Outcome:&lt;/em&gt; We'll have to spend a day correcting it, but it's fixable.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;!-- Section 4: Done --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center text-left font-semibold text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;span&gt;4. Definition of "Done"&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;svg class="w-5 h-5 transform transition-transform" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"&gt;&lt;path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="accordion-content hidden mt-2 pl-4 border-l-2 border-green-200 text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                       </span>&lt;p&gt;The task is done when the report is approved by management and published on the company intranet.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Ideas Section --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;section id="ideas" class="content-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="openModal('idea-modal')" class="w-full bg-green-600 text-white py-3 rounded-lg shadow hover:bg-green-700 mb-6"&gt;Add New Idea&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>&lt;div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-white rounded-lg shadow-sm p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h4 class="text-xl font-bold"&gt;New Marketing Campaign&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm text-gray-500 mt-1"&gt;Why: To reach a new customer segment.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-xs text-gray-400 mt-4"&gt;Status: Developing&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button class="w-full mt-4 bg-gray-100 text-gray-800 py-2 rounded-lg hover:bg-gray-200"&gt;Open Idea Canvas&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Brain dump Section --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;section id="braindump" class="content-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white rounded-lg shadow-sm p-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;h2 class="text-2xl font-bold mb-4"&gt;Brain Dump&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="text-gray-500 mb-6"&gt;A private space to quickly capture any thought, idea, or task before it flies away. Don't worry about structure, just write.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;textarea id="braindump-textarea" class="w-full p-4 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 h-64 text-lg" placeholder="What's on your mind? Ideas, to-dos, worries... get them all out here."&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="mt-4 flex justify-end"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button onclick="saveBrainDump()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700"&gt;Save Dump&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="mt-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-xl font-bold mb-4"&gt;Saved Dumps&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="saved-dumps-list" class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Saved brain dumps will appear here --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Wins Section --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;section id="wins" class="content-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="openModal('win-modal')" class="w-full bg-rose-500 text-white py-3 rounded-lg shadow hover:bg-rose-600 mb-6"&gt;Add New Positive Experience&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-white p-4 rounded-lg shadow-sm flex items-start space-x-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-yellow-500 mt-1 flex-shrink-0"&gt;&lt;path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"&gt;&lt;/path&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="font-semibold"&gt;Got great feedback on the presentation.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm text-gray-400"&gt;September 4, 2025&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-center text-gray-400 mt-8 italic"&gt;Progress over perfection, every single day.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Settings Section --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;section id="settings" class="content-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white rounded-lg shadow-sm p-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;h2 class="text-2xl font-bold mb-6"&gt;Settings&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="grid grid-cols-1 md:grid-cols-2 gap-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;!-- User Profile &amp; Preferences --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;div class="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                 </span>&lt;h3 class="text-lg font-semibold border-b pb-2 mb-2"&gt;User Profile&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                 </span>&lt;p&gt;Name: Kirsty&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                 </span>&lt;p&gt;Email: kirsty@example.com&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                 </span>&lt;h3 class="text-lg font-semibold border-b pb-2 mb-2"&gt;App Preferences&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                 </span>&lt;div class="flex items-center justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                     </span>&lt;span&gt;Sound effects&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                     </span>&lt;label class="relative inline-flex items-center cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;input type="checkbox" value="" class="sr-only peer" checked&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div class="w-11 h-6 bg-gray-200 rounded-full peer peer-focus:ring-4 peer-focus:ring-indigo-300 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                 </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                 </span>&lt;h3 class="text-lg font-semibold border-b pb-2 mb-2"&gt;Companion Customization&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                 </span>&lt;p class="text-sm text-gray-500 mb-2"&gt;Choose your encouraging companion!&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                 </span>&lt;div class="flex space-x-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                     </span>&lt;button class="p-2 border-2 border-indigo-500 rounded-full text-2xl"&gt;🐕&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                     </span>&lt;button class="p-2 border-2 border-transparent rounded-full text-2xl"&gt;🐈&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                     </span>&lt;button class="p-2 border-2 border-transparent rounded-full text-2xl"&gt;🦊&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                 </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;!-- Progress Report --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;h3 class="text-lg font-semibold border-b pb-2 mb-2"&gt;Progress Report&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;div class="space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p&gt;Total tasks completed: 125&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p&gt;Total ideas developed: 23&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p&gt;Total sharing goals achieved: 12&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p&gt;Longest Streak: 14 days&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;div class="mt-4 text-center p-4 bg-amber-100 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                 </span>&lt;p class="text-4xl"&gt;🎉&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                 </span>&lt;p class="font-semibold text-amber-800"&gt;Companion Level: Master Procrastination-Buster!&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/main&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Modals --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="modal-backdrop" class="modal-backdrop"&gt;&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Add New Large Task Modal --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="large-task-modal" class="modal bg-white rounded-lg shadow-xl w-11/12 md:w-1/2 lg:w-1/3 p-6 max-h-[80vh] overflow-y-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3 class="text-xl font-bold"&gt;Add New Large Task&lt;/h3&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="text" id="large-task-name" placeholder="Task Name (e.g., Complete Q3 Report)" class="w-full p-2 border rounded"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;textarea id="large-task-why" placeholder="Why is this task important to you?" class="w-full p-2 border rounded"&gt;&lt;/textarea&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- 1. Breakdown Steps --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h4 class="font-semibold text-gray-800"&gt;1. Break down into the smallest possible steps&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="mt-2 flex rounded-md shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="text" id="new-step-input" class="flex-1 block w-full rounded-none rounded-l-md border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" placeholder="Add a step..."&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="addStepToModalList()" class="inline-flex items-center px-3 py-2 border border-l-0 border-gray-300 rounded-r-md bg-gray-50 text-sm font-medium text-gray-700 hover:bg-gray-100"&gt;Add&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;ul id="modal-steps-list" class="mt-2 space-y-1 text-sm text-gray-600 list-disc pl-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Steps will be added here --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- 2. Sharing Plan --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h4 class="font-semibold text-gray-800"&gt;2. Define how and with whom you'll share&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;textarea id="large-task-sharing" placeholder="e.g., Share draft with Sarah for feedback..." class="mt-2 w-full p-2 border rounded"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- 3. Barriers &amp; Pre-mortems --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h4 class="font-semibold text-gray-800"&gt;3. Barriers &amp; Pre-mortems&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-xs text-gray-500 mb-2"&gt;What could go wrong? Acknowledge the fear, then define the realistic outcome.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="space-y-2 p-3 bg-gray-50 rounded-md"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="text" id="new-barrier-fear" class="w-full p-2 border rounded sm:text-sm" placeholder="Fear/Anxiety (e.g., What if the data is wrong?)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="text" id="new-barrier-outcome" class="w-full p-2 border rounded sm:text-sm" placeholder="Likely Outcome (e.g., We'll correct it.)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="addBarrierToModalList()" class="w-full text-sm bg-gray-200 text-gray-700 py-1 rounded hover:bg-gray-300"&gt;Add Barrier&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>&lt;ul id="modal-barriers-list" class="mt-2 space-y-2 text-sm text-gray-600"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Barriers will be added here --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- 4. Definition of Done --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h4 class="font-semibold text-gray-800"&gt;4. When is the task considered done?&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;textarea id="large-task-done" placeholder="e.g., When the report is approved and published..." class="mt-2 w-full p-2 border rounded"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="date" id="large-task-date" class="w-full p-2 border rounded"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex justify-end space-x-4 pt-4 border-t"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="closeAllModals()" class="bg-gray-200 px-4 py-2 rounded-lg"&gt;Cancel&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="createLargeTask()" class="bg-indigo-600 text-white px-4 py-2 rounded-lg"&gt;Create Large Task&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Add New Idea Modal --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="idea-modal" class="modal bg-white rounded-lg shadow-xl w-11/12 md:w-1/2 lg:w-1/3 p-6 space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3 class="text-xl font-bold"&gt;Add New Idea&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input type="text" placeholder="Idea Title" class="w-full p-2 border rounded"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;textarea placeholder="Why is this idea exciting to you?" class="w-full p-2 border rounded"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;textarea placeholder="Brief notes, keywords..." class="w-full p-2 border rounded"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex justify-end space-x-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="closeAllModals()" class="bg-gray-200 px-4 py-2 rounded-lg"&gt;Cancel&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="bg-green-600 text-white px-4 py-2 rounded-lg"&gt;Create Idea&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Link Brain Dump to Task Modal --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="link-task-modal" class="modal bg-white rounded-lg shadow-xl w-11/12 md:w-1/2 lg:w-1/3 p-6 space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3 class="text-xl font-bold"&gt;Create Task from Dump&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-sm font-medium text-gray-500"&gt;Original thought:&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="dump-content-display" class="mt-1 p-3 bg-gray-100 rounded-lg text-sm text-gray-700 max-h-32 overflow-y-auto"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label for="new-task-from-dump-input" class="block text-sm font-medium text-gray-700"&gt;What's the smallest possible next step?&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="text" id="new-task-from-dump-input" class="mt-1 flex-1 block w-full rounded-md border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" placeholder="e.g., Draft the initial email"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex justify-end space-x-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="closeAllModals()" class="bg-gray-200 px-4 py-2 rounded-lg"&gt;Cancel&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="createTaskFromDump()" class="bg-indigo-600 text-white px-4 py-2 rounded-lg"&gt;Create Task&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Add Win Modal --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="win-modal" class="modal bg-white rounded-lg shadow-xl w-11/12 md:w-1/2 lg:w-1/3 p-6 space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3 class="text-xl font-bold"&gt;Add New Positive Experience&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input type="date" class="w-full p-2 border rounded"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;textarea placeholder="What happened?" class="w-full p-2 border rounded"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;textarea placeholder="How did it make you feel?" class="w-full p-2 border rounded"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex justify-end space-x-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="closeAllModals()" class="bg-gray-200 px-4 py-2 rounded-lg"&gt;Cancel&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="bg-rose-500 text-white px-4 py-2 rounded-lg"&gt;Save Win&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Confirmation Modal --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="confirm-modal" class="modal bg-white rounded-lg shadow-xl w-11/12 md:w-1/3 p-6 text-center space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3 class="text-lg font-bold"&gt;Are you sure?&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p id="confirm-message" class="text-gray-600"&gt;Do you really want to delete this item? This process cannot be undone.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex justify-center space-x-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="closeAllModals()" class="bg-gray-200 px-6 py-2 rounded-lg"&gt;Cancel&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button id="confirm-delete-button" onclick="executeDelete()" class="bg-red-600 text-white px-6 py-2 rounded-lg"&gt;Delete&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Global Add Button --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button onclick="openModal('large-task-modal')" class="fixed bottom-8 right-8 bg-indigo-600 text-white rounded-full p-4 shadow-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transform hover:scale-110 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;line x1="12" y1="5" x2="12" y2="19"&gt;&lt;/line&gt;&lt;line x1="5" y1="12" x2="19" y2="12"&gt;&lt;/line&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let sprintInterval;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let sprintSeconds = 25 * 60;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let boostInterval;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let boostSeconds = 5 * 60;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let tasksToday = 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let elementToDelete = null;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let largeTaskNameToDelete = null;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let dumpToLink = null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- GREETING ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.addEventListener('DOMContentLoaded', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const greetingEl = document.getElementById('greeting');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const hour = new Date().getHours();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (hour &lt; 12) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>greetingEl.textContent = 'Good Morning, Kirsty!';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (hour &lt; 18) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>greetingEl.textContent = 'Good Afternoon, Kirsty!';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>greetingEl.textContent = 'Good Evening, Kirsty!';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- TIMER LOGIC ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function formatTime(seconds) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const m = Math.floor(seconds / 60);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const s = seconds % 60;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function startSprintTimer() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>clearInterval(sprintInterval);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>sprintInterval = setInterval(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>sprintSeconds--;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('sprint-timer').textContent = formatTime(sprintSeconds);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (sprintSeconds &lt;= 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>clearInterval(sprintInterval);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>alert("Sprint Complete! Great job!");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, 1000);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function pauseSprintTimer() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>clearInterval(sprintInterval);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function completeSprint() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>clearInterval(sprintInterval);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>sprintSeconds = 25 * 60;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('sprint-timer').textContent = formatTime(sprintSeconds);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('current-sprint-task-title').textContent = "Great job! What's next?";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function startBoostTimer() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const boostButton = document.querySelector('button[onclick="startBoostTimer()"]');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const boostTimerDisplay = document.getElementById('boost-timer-display');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const boostMessage = document.getElementById('boost-message');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>boostButton.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>boostTimerDisplay.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>boostMessage.textContent = "You're doing it!";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>clearInterval(boostInterval);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>boostSeconds = 5 * 60;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>boostTimerDisplay.textContent = formatTime(boostSeconds);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>boostInterval = setInterval(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>boostSeconds--;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>boostTimerDisplay.textContent = formatTime(boostSeconds);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (boostSeconds &lt;= 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>clearInterval(boostInterval);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>boostMessage.textContent = "Great job starting!";</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>boostButton.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>boostTimerDisplay.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>boostMessage.textContent = "Just start. You can do anything for 5 minutes!";</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}, 3000);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, 1000);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- UI &amp; STATE UPDATES ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateWins() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>tasksToday++;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const tasksTodayEl = document.getElementById('tasks-today');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const todayBar = document.getElementById('today-bar');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>tasksTodayEl.textContent = tasksToday;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>tasksTodayEl.classList.add('celebrate');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setTimeout(() =&gt; tasksTodayEl.classList.remove('celebrate'), 500);</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const newHeight = Math.min(10 + (tasksToday * 10), 100);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>todayBar.style.height = `${newHeight}%`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function celebrate(checkbox) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(checkbox.checked) {</p>
+<p class="p1"><span class="Apple-converted-space">               </span>const parentLi = checkbox.closest('li');</p>
+<p class="p1"><span class="Apple-converted-space">               </span>if (parentLi) {</p>
+<p class="p1"><span class="Apple-converted-space">                   </span>parentLi.classList.add('celebrate');</p>
+<p class="p1"><span class="Apple-converted-space">                   </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                       </span>parentLi.classList.remove('celebrate');</p>
+<p class="p1"><span class="Apple-converted-space">                       </span>parentLi.classList.add('opacity-50');</p>
+<p class="p1"><span class="Apple-converted-space">                   </span>}, 500);</p>
+<p class="p1"><span class="Apple-converted-space">                   </span>updateWins();</p>
+<p class="p1"><span class="Apple-converted-space">               </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function setAsSprint(taskTitle) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('current-sprint-task-title').textContent = taskTitle;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showTab('home');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>window.scrollTo(0, 0);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function addSmallTask(taskTextOverride = null, noteContent = null) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const input = document.getElementById('small-task-input');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const select = document.getElementById('link-large-task-select');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const list = document.getElementById('small-task-list');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const taskText = taskTextOverride || input.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const linkedTask = select.value;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (taskText === '') return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const li = document.createElement('li');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>li.className = 'bg-white p-4 rounded-lg shadow-sm';</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let linkedTaskHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (linkedTask) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>linkedTaskHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-xs text-indigo-600 mt-1 pl-9"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block mr-1"&gt;&lt;path d="m10 7 5 5-5 5"&gt;&lt;/path&gt;&lt;path d="M10 7H5c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2h5"&gt;&lt;/path&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Part of: ${linkedTask}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let noteHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (noteContent) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>noteHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="mt-2 p-2 bg-amber-50 rounded-md border-l-4 border-amber-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-xs text-amber-800 font-semibold flex items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                           </span>&lt;svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-1.5"&gt;&lt;path d="M21.5 12H16c-1.1 0-2-1.34-2-3 0-1.66.9-3 2-3h1.5c1.1 0 2 .9 2 2v4zM12 6V4.5C12 3.12 10.88 2 9.5 2h-5C3.12 2 2 3.12 2 4.5v15C2 20.88 3.12 22 4.5 22h5c1.38 0 2.5-1.12 2.5-2.5V18"&gt;&lt;/path&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>From Brain Dump:</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm text-gray-600 italic mt-1 ml-2"&gt;"${noteContent}"&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>li.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center space-x-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                       </span>&lt;input type="checkbox" onchange="celebrate(this)" class="h-5 w-5 rounded text-indigo-600 focus:ring-indigo-500 border-gray-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                       </span>&lt;span&gt;${taskText}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center space-x-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button class="text-gray-400 hover:text-indigo-600"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;polygon points="16 3 21 8 8 21 3 21 3 16 16 3"&gt;&lt;/polygon&gt;&lt;/svg&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button class="text-gray-400 hover:text-red-600" onclick="requestDelete(this.closest('li'))"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;polyline points="3 6 5 6 21 6"&gt;&lt;/polyline&gt;&lt;path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"&gt;&lt;/path&gt;&lt;line x1="10" y1="11" x2="10" y2="17"&gt;&lt;/line&gt;&lt;line x1="14" y1="11" x2="14" y2="17"&gt;&lt;/line&gt;&lt;/svg&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>${linkedTaskHTML}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>${noteHTML}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>list.appendChild(li);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>input.value = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>select.value = ''; // Reset select</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function toggleAccordion(button) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const content = button.nextElementSibling;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const svg = button.querySelector('svg');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (content.classList.contains('hidden')) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>content.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>svg.classList.add('rotate-180');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>content.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>svg.classList.remove('rotate-180');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function addStepToModalList() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const input = document.getElementById('new-step-input');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const list = document.getElementById('modal-steps-list');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const stepText = input.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (stepText === '') return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const li = document.createElement('li');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>li.textContent = stepText;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>list.appendChild(li);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>input.value = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>input.focus();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function addBarrierToModalList() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const fearInput = document.getElementById('new-barrier-fear');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const outcomeInput = document.getElementById('new-barrier-outcome');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const list = document.getElementById('modal-barriers-list');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const fearText = fearInput.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const outcomeText = outcomeInput.value.trim();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (fearText === '' || outcomeText === '') return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const li = document.createElement('li');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>li.className = 'p-2 bg-white border rounded';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>li.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="font-semibold"&gt;${fearText}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-xs pl-2"&gt;&lt;em&gt;Outcome:&lt;/em&gt; ${outcomeText}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Add data attributes to store for later</p>
+<p class="p1"><span class="Apple-converted-space">            </span>li.dataset.fear = fearText;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>li.dataset.outcome = outcomeText;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>list.appendChild(li);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>fearInput.value = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>outcomeInput.value = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>fearInput.focus();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function createLargeTask() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const name = document.getElementById('large-task-name').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const why = document.getElementById('large-task-why').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const sharing = document.getElementById('large-task-sharing').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const done = document.getElementById('large-task-done').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const stepsList = document.getElementById('modal-steps-list');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const barriersList = document.getElementById('modal-barriers-list'); // Get barriers list</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const steps = Array.from(stepsList.children).map(li =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;li class="flex items-center"&gt;&lt;input type="checkbox" class="h-4 w-4 rounded mr-2 text-indigo-600"&gt; ${li.textContent}&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`).join('');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Build barriers HTML</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const barriers = Array.from(barriersList.children).map(li =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="font-semibold"&gt;${li.dataset.fear}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="pl-2"&gt;&lt;em&gt;Likely Outcome:&lt;/em&gt; ${li.dataset.outcome}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`).join('');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!name) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>alert('Please provide a task name.');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const cardHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white rounded-lg shadow-sm p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex justify-between items-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="text-xl font-bold"&gt;${name}&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm text-gray-500 mt-1"&gt;Why: ${why}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center space-x-4 flex-shrink-0 ml-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="setAsSprint('${name}')" class="text-indigo-600 text-sm font-semibold"&gt;Set as Current Sprint&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="requestDelete(this.closest('.bg-white.rounded-lg.shadow-sm.p-6'), '${name}')" class="text-gray-400 hover:text-red-600"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;polyline points="3 6 5 6 21 6"&gt;&lt;/polyline&gt;&lt;path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"&gt;&lt;/path&gt;&lt;line x1="10" y1="11" x2="10" y2="17"&gt;&lt;/line&gt;&lt;line x1="14" y1="11" x2="14" y2="17"&gt;&lt;/line&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="mt-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex justify-between text-sm mb-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span&gt;Progress&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span&gt;0%&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-gray-200 rounded-full h-2.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="bg-indigo-600 h-2.5 rounded-full" style="width: 0%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="mt-6 space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center text-left font-semibold text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span&gt;1. Smallest Possible Steps&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;svg class="w-5 h-5 transform transition-transform" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"&gt;&lt;path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="accordion-content hidden mt-2 pl-4 border-l-2 border-indigo-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                               </span>&lt;ul class="space-y-2 text-sm"&gt;${steps}&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center text-left font-semibold text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span&gt;2. Sharing Plan&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;svg class="w-5 h-5 transform transition-transform" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"&gt;&lt;path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="accordion-content hidden mt-2 pl-4 border-l-2 border-sky-200 text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                               </span>&lt;p&gt;${sharing}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center text-left font-semibold text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span&gt;3. Barriers &amp; Pre-mortems&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;svg class="w-5 h-5 transform transition-transform" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"&gt;&lt;path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="accordion-content hidden mt-2 pl-4 border-l-2 border-red-200 text-sm space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                               </span>${barriers}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center text-left font-semibold text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span&gt;4. Definition of "Done"&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;svg class="w-5 h-5 transform transition-transform" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"&gt;&lt;path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="accordion-content hidden mt-2 pl-4 border-l-2 border-green-200 text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                               </span>&lt;p&gt;${done}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('large-task-list').insertAdjacentHTML('beforeend', cardHTML);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Add to dropdown in small tasks</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const option = document.createElement('option');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>option.value = name;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>option.textContent = name;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('link-large-task-select').appendChild(option);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Reset and close modal</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('large-task-name').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('large-task-why').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('large-task-sharing').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('large-task-done').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('modal-steps-list').innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('modal-barriers-list').innerHTML = ''; // Reset barriers list</p>
+<p class="p1"><span class="Apple-converted-space">            </span>closeAllModals();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function saveBrainDump() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const textarea = document.getElementById('braindump-textarea');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const content = textarea.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (content === '') return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const list = document.getElementById('saved-dumps-list');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const date = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const card = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>card.className = 'bg-white p-4 rounded-lg shadow-sm';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>card.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="saved-dump-content text-gray-700"&gt;${content}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex justify-between items-center mt-3 pt-3 border-t"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-xs text-gray-400"&gt;${date}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center space-x-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button onclick="openLinkTaskModal(this)" class="text-sm font-medium text-indigo-600 hover:text-indigo-800"&gt;Link to Task&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button onclick="requestDelete(this.closest('.bg-white.p-4'))" class="text-gray-400 hover:text-red-600"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                           </span>&lt;svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;polyline points="3 6 5 6 21 6"&gt;&lt;/polyline&gt;&lt;path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"&gt;&lt;/path&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>list.prepend(card);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>textarea.value = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function openLinkTaskModal(button) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const card = button.closest('.bg-white.p-4');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>dumpToLink = card.querySelector('.saved-dump-content').textContent;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('dump-content-display').textContent = dumpToLink;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>openModal('link-task-modal');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function createTaskFromDump() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const input = document.getElementById('new-task-from-dump-input');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const taskText = input.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (taskText === '') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>alert('Please define the next small step.');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>addSmallTask(taskText, dumpToLink);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showTab('tasks');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Clean up</p>
+<p class="p1"><span class="Apple-converted-space">            </span>input.value = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>dumpToLink = null;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>closeAllModals();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function requestDelete(element, taskName = null) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>elementToDelete = element;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>largeTaskNameToDelete = taskName;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>openModal('confirm-modal');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function executeDelete() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (elementToDelete) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>elementToDelete.remove();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (largeTaskNameToDelete) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const option = document.querySelector(`#link-large-task-select option[value="${largeTaskNameToDelete}"]`);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (option) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>option.remove();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>closeAllModals();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Reset state</p>
+<p class="p1"><span class="Apple-converted-space">            </span>elementToDelete = null;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>largeTaskNameToDelete = null;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function toggleReflection(checkbox, reflectionId) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const reflectionSpace = document.getElementById(reflectionId);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (checkbox.checked) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>reflectionSpace.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>reflectionSpace.style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- NAVIGATION ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function showTab(tabName) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.tab').forEach(t =&gt; t.classList.remove('tab-active'));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.content-section').forEach(s =&gt; s.classList.remove('active'));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelector(`button[onclick="showTab('${tabName}')"]`).classList.add('tab-active');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById(tabName).classList.add('active');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function showTaskTab(taskTabName) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.task-tab').forEach(t =&gt; t.classList.remove('tab-active'));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.task-content').forEach(c =&gt; c.style.display = 'none');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelector(`button[onclick="showTaskTab('${taskTabName}')"]`).classList.add('tab-active');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById(taskTabName).style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- MODAL LOGIC ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function openModal(modalId) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('modal-backdrop').style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById(modalId).style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function closeAllModals() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('modal-backdrop').style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.modal').forEach(m =&gt; m.style.display = 'none');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('modal-backdrop').addEventListener('click', closeAllModals);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+<p class="p2"><br></p>
+</body>
+</html>
